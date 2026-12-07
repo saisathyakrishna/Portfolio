@@ -1,396 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>System Architecture | Sai Sathya Krishna A R</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 0.7; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.02); }
-    }
-    .pulse-glow-blue { animation: pulse-glow 2s infinite ease-in-out; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-    .pulse-glow-emerald { animation: pulse-glow 2.5s infinite ease-in-out; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-    .pulse-glow-amber { animation: pulse-glow 3s infinite ease-in-out; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
-    .pulse-glow-indigo { animation: pulse-glow 2.2s infinite ease-in-out; box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); }
-    
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    
-    /* Sleek black aesthetic custom scrolls */
-    .custom-scroll::-webkit-scrollbar-thumb { background: #1e293b; }
-    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sai Sathya Krishna A R | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--s:#0c1220;--s2:#111a2e;--t:#e6edf7;--m:#8a97b2;--b:#1c2740;--a:#22d3ee;--a2:#a78bfa;--a3:#34d399;--w:#fbbf24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#f4f7fb;--s:#fff;--s2:#eef2f9;--t:#0d1424;--m:#55627d;--b:#d5deee;--a:#0891b2;--a2:#7c3aed;--a3:#059669;--w:#b45309}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 Inter,system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav b{font-size:13px;color:var(--a)}nav div{display:flex;gap:16px;font-size:12px}
+a{color:var(--m);text-decoration:none;transition:.2s}a:hover{color:var(--a)}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:0 20px 60px}
+section{padding:56px 0 0}
+h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:0 0 20px}h2::before{content:'// ';color:var(--m)}
+.hero{padding-top:70px}
+.term{background:var(--s);border:1px solid var(--b);border-radius:14px;overflow:hidden;box-shadow:0 0 40px color-mix(in srgb,var(--a) 15%,transparent)}
+.bar{display:flex;gap:6px;padding:10px 14px;background:var(--s2);align-items:center}.bar i{width:10px;height:10px;border-radius:50%;background:#ef4444}.bar i:nth-child(2){background:#f59e0b}.bar i:nth-child(3){background:#22c55e}.bar span{margin-left:8px;font-size:11px;color:var(--m)}
+.term pre{margin:0;padding:18px;font-size:13px;min-height:150px;white-space:pre-wrap;color:var(--a3)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--a);vertical-align:-2px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:26px 0 10px;font-weight:800;letter-spacing:-.02em}
+.g{background:linear-gradient(90deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--m);max-width:680px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{padding:9px 16px;border:1px solid var(--b);border-radius:8px;font-size:13px;color:var(--t);background:var(--s)}.btn:hover{border-color:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 30%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.st{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px}.st b{font-size:34px;display:block}.st span{font-size:12px;color:var(--m)}
+.tl{border-left:2px solid var(--b);margin-left:6px;display:grid;gap:18px}
+.ti{position:relative;margin-left:22px;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px}
+.ti::before{content:'';position:absolute;left:-30px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--a));box-shadow:0 0 12px var(--c,var(--a))}
+.ti h3{margin:0;font-size:15px}.ti small{color:var(--m);font-size:12px}.ti p{margin:6px 0 0;color:var(--m);font-size:13px}
+.pub{border-color:color-mix(in srgb,var(--w) 50%,var(--b));box-shadow:0 0 28px color-mix(in srgb,var(--w) 12%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:12px 'JetBrains Mono',monospace;padding:5px 12px;border-radius:99px;border:1px solid var(--b);background:var(--s);color:var(--m);cursor:pointer}.chip.on,.chip:hover{color:var(--a);border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{text-align:left;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px;color:var(--t);cursor:pointer;font:inherit;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 8px 30px color-mix(in srgb,var(--a) 20%,transparent)}
+.card::after{content:'inspect →';position:absolute;right:14px;bottom:10px;font:10px 'JetBrains Mono',monospace;color:var(--a);opacity:0;transition:.2s}.card:hover::after{opacity:1}
+.card h3{margin:0 0 6px;font-size:14px}.card p{margin:0 0 22px;font-size:12px;color:var(--m)}
+.tag{font:10px 'JetBrains Mono',monospace;color:var(--a2);margin-right:8px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sk div{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px}.sk h4{margin:0 0 10px;font-size:11px;letter-spacing:.12em;color:var(--m);text-transform:uppercase}
+.sk span{display:inline-block;margin:0 6px 6px 0;padding:2px 9px;border-radius:6px;border:1px solid var(--b);background:var(--s2);font:11px 'JetBrains Mono',monospace}
+dialog{background:var(--s);color:var(--t);border:1px solid var(--a);border-radius:16px;max-width:560px;width:calc(100% - 32px);padding:22px;box-shadow:0 0 60px color-mix(in srgb,var(--a) 25%,transparent)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog h3{margin:0 0 4px}.bd{font:10px 'JetBrains Mono',monospace;color:var(--a2);text-transform:uppercase}
+.mx{margin:14px 0;padding:12px;background:var(--bg);border:1px solid var(--b);border-radius:10px;color:var(--a3);font-size:12px}
+.x{float:right;background:none;border:1px solid var(--b);color:var(--m);border-radius:8px;cursor:pointer;padding:2px 10px}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.in{opacity:1;transform:none}
+footer{position:relative;z-index:1;text-align:center;color:var(--m);font-size:12px;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+<body>
+<canvas id="bg"></canvas>
+<header><nav><b class="mono">&gt; sai.sathya.krishna</b><div class="mono"><a href="#about">about</a><a href="#journey">journey</a><a href="#research">research</a><a href="#projects">projects</a><a href="#stack">stack</a><a href="#contact">contact</a></div></nav></header>
+<main>
+<section class="hero" id="top">
+<div class="term"><div class="bar"><i></i><i></i><i></i><span class="mono">sai@portfolio ~ whoami</span></div><pre class="mono" id="ty"></pre></div>
+<h1>Sai Sathya <span class="g">Krishna A R</span></h1>
+<p class="lead">B.Tech CSE at VIT Chennai. I build AI systems that are fast enough to run on small hardware, from edge CNNs and spatio-temporal graph models to LLM forecasting engines. IEEE Best Paper Award, 2026.</p>
+<div class="cta"><a class="btn mono" href="#projects">view projects</a><a class="btn mono" href="https://github.com/saisathyakrishna" target="_blank" rel="noopener">github</a><a class="btn mono" href="https://www.linkedin.com/in/saisathya-krishna/" target="_blank" rel="noopener">linkedin</a><a class="btn mono" href="mailto:sskrishnasfs@gmail.com">email</a></div>
+</section>
 
-  <!-- Header Banner -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full">AI & ML Engineer Pipeline</span>
-          <span class="text-xs text-slate-400 mono">host: Sais-MacBook-Air-2 | sys.status: ACTIVE</span>
-        </div>
-        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white mt-1">SAI SATHYA KRISHNA A R</h1>
-        <p class="text-xs md:text-sm text-slate-400">Interactive Career Architecture & Deployment Graph</p>
-      </div>
-      
-      <div class="flex gap-4 text-xs font-semibold text-slate-400">
-        <a href="mailto:sskrishnasfs@gmail.com" class="hover:text-white transition">+91 99523-73661</a>
-        <a href="https://github.com/saisathyakrishna" target="_blank" class="hover:text-white transition">GitHub: saisathyakrishna</a>
-        <a href="https://linkedin.com/in/SaiSathyaKrishna" target="_blank" class="hover:text-white transition">LinkedIn: SaiSathyaKrishna</a>
-      </div>
-    </div>
-  </header>
+<section id="about"><h2>runtime metrics</h2>
+<div class="stats">
+<div class="st rv"><b class="g mono" data-n="4.8" data-d="1" data-u=" ms">0</b><span>component latency, traffic pipeline (IEEE paper)</span></div>
+<div class="st rv"><b class="g mono" data-n="89" data-u=" ms">0</b><span>edge inference latency, chlorine detection</span></div>
+<div class="st rv"><b class="g mono" data-n="5.67" data-d="2" data-u="%">0</b><span>baseline MAPE, InsightAI forecaster</span></div>
+<div class="st rv"><b class="g mono" data-n="24000" data-u="+">0</b><span>retinal OCT records processed</span></div>
+</div></section>
 
-  <!-- Main Dashboard Workspace -->
-  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-    
-    <!-- LEFT PANEL: Interactive Diagram Visualization (8 Columns) -->
-    <div class="lg:col-span-8 flex flex-col gap-6">
-      
-      <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 relative overflow-hidden flex flex-col gap-6">
-        
-        <!-- Grid overlay background effect -->
-        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-30 pointer-events-none"></div>
+<section id="journey"><h2>career graph</h2>
+<div class="tl">
+<div class="ti rv" style="--c:var(--a)"><h3>Vellore Institute of Technology, Chennai</h3><small class="mono">B.Tech CSE · 2023 to 2027 · CGPA 9.02</small><p>Computer science with a focus on AI, systems and practical implementation.</p></div>
+<div class="ti rv" style="--c:var(--a3)"><h3>TANSAM · Software Engineering Intern (AI &amp; Edge Computing)</h3><small class="mono">June to July 2025 · Client: Govt. of Tamil Nadu</small><p>Worked with a cross-functional team under Scrum on government projects, including an application later launched by the company. Built data-validation checks, deep learning models for chlorine detection in drinking water, and YOLO-based vehicle detection for a highway project. Implemented ML algorithms that boosted sales forecasting accuracy by 25%.</p></div>
+<div class="ti rv" style="--c:var(--w)"><h3>Tech Fusion Hackathon · Technical Project Manager</h3><small class="mono">April 2026 · 200+ participants</small><p>Defined evaluation frameworks and technical rubrics for cloud and infrastructure submissions.</p></div>
+<div class="ti rv" style="--c:var(--a2)"><h3>VIBRANCE ’25 · Organizing Committee &amp; Overall Coordinator</h3><small class="mono">VIT Chennai flagship cultural fest</small><p>Led stage coordination for the entire event. Also student coordinator for a 12-hour hackathon with 20+ colleges participating.</p></div>
+<div class="ti rv" style="--c:var(--m)"><h3>Foundation</h3><small class="mono">Shrishti Group of Schools · Balsam Academy</small><p>Higher Secondary 93% (top 1% of the school, 2021 to 2023). Grades 1 to 10: 98.2%, district topper (2011 to 2021).</p></div>
+</div></section>
 
-        <!-- STAGE 0: CORE INITIALIZATION -->
-        <div class="relative z-10">
-          <div class="text-center mb-2">
-            <span class="text-[10px] tracking-widest font-bold text-indigo-400 uppercase">Stage 0: Profile Initialization</span>
-          </div>
-          <div onclick="showDetails('about')" class="max-w-md mx-auto cursor-pointer group p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500/60 transition-all text-center pulse-glow-indigo">
-            <span class="text-sm font-bold text-slate-200 group-hover:text-white block">System Object: About Me</span>
-            <span class="text-[10px] text-slate-500 mono mt-1 block">Career Objectives & Core Competencies</span>
-          </div>
-        </div>
+<section id="research"><h2>publication</h2>
+<div class="ti pub rv" style="--c:var(--w);margin-left:0"><h3>Intelligent Traffic Monitoring and Management for Real-Time Vehicle Tracking in Smart Cities</h3><small class="mono">IEEE Computer Society · ICDSBS 2026 · Best Paper Award, Artificial Intelligence &amp; Architecture · May 2026</small><p>Presented at SRM IST with the IEEE Computer Society. Hybrid system combining computer vision (YOLOv8) with embedded hardware (OV7670 camera, HC-SR04 sensors) and multi-device orchestration; 0.98 recall and 0.75 mAP50. Companion pipeline: 3-stage spatio-temporal analytics (temporal difference, SADP, ST-GAT) at 4.8 ms component latency.</p><p class="mono"><a href="https://doi.org/10.1109/ICDSBS69077.2026.11634753" target="_blank" rel="noopener">DOI: 10.1109/ICDSBS69077.2026.11634753 ↗</a></p></div></section>
 
-        <div class="flex justify-center -my-3 relative z-10">
-          <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-        </div>
+<section id="projects"><h2>deployed architectures</h2>
+<div class="chips mono" id="chips"><button class="chip on" data-f="all">all</button><button class="chip" data-f="ai">ai / ml</button><button class="chip" data-f="sys">systems</button><button class="chip" data-f="web">web</button></div>
+<div class="grid" id="grid"></div></section>
 
-        <!-- STAGE I: ACADEMIC PIPELINE -->
-        <div class="relative z-10">
-          <div class="text-center mb-2">
-            <span class="text-[10px] tracking-widest font-bold text-blue-400 uppercase">Stage I: Academic Pipeline</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-            <div onclick="showDetails('vit')" class="cursor-pointer group p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500/60 transition-all text-center pulse-glow-blue">
-              <span class="text-xs font-bold text-slate-200 group-hover:text-white block">Vellore Institute of Technology</span>
-              <span class="text-[10px] text-slate-500 mono block mt-1">B.Tech (2023-2027) | CGPA: 8.93</span>
-            </div>
-            <div onclick="showDetails('schools')" class="cursor-pointer group p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500/60 transition-all text-center">
-              <span class="text-xs font-bold text-slate-200 group-hover:text-white block">Foundation Education</span>
-              <span class="text-[10px] text-slate-500 mono block mt-1">Shrishti Group & Balsam Academy</span>
-            </div>
-          </div>
-        </div>
+<section id="stack"><h2>tech stack diagnostics</h2>
+<div class="sk">
+<div class="rv"><h4>Languages &amp; web</h4><span>Python</span><span>Java</span><span>C/C++</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span></div>
+<div class="rv"><h4>AI / ML</h4><span>PyTorch</span><span>TensorFlow</span><span>XGBoost</span><span>scikit-learn</span><span>SHAP</span><span>LLMs (Gemini, GPT)</span><span>RAG</span><span>ChromaDB</span><span>CNNs</span><span>ST-GAT</span><span>YOLOv8</span><span>OpenCV</span></div>
+<div class="rv"><h4>Backend, cloud &amp; data</h4><span>FastAPI</span><span>REST APIs</span><span>PostgreSQL</span><span>MongoDB</span><span>Firebase</span><span>AWS</span><span>Docker</span><span>Git</span><span>Streamlit</span></div>
+<div class="rv"><h4>Frontend &amp; frameworks</h4><span>ReactJS</span><span>MERN</span><span>Tailwind</span><span>R Studio</span><span>MATLAB</span></div>
+<div class="rv"><h4>Core &amp; soft skills</h4><span>DSA</span><span>OOP</span><span>Problem solving</span><span>Cloud computing</span><span>P2P networking</span><span>Scrum</span><span>Team coordination</span><span>Conflict management</span><span>Event management</span></div>
+</div></section>
 
-        <div class="flex justify-center -my-3 relative z-10">
-          <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-        </div>
+<section id="contact"><h2>open a connection</h2>
+<div class="ti rv" style="margin-left:0"><h3>Let’s build something fast.</h3><p>Looking for software, AI and data engineering roles. Based in Chennai, India.</p><p class="mono"><a href="mailto:sskrishnasfs@gmail.com">sskrishnasfs@gmail.com</a> · +91 99523 73661 · <a href="https://github.com/saisathyakrishna" target="_blank" rel="noopener">github.com/saisathyakrishna</a> · <a href="https://www.linkedin.com/in/saisathya-krishna/" target="_blank" rel="noopener">linkedin.com/in/saisathya-krishna</a></p></div></section>
+</main>
+<footer class="mono">sys.status: ACTIVE · built by Sai Sathya Krishna A R</footer>
 
-        <!-- STAGE II: PROFESSIONAL OPERATIONS -->
-        <div class="relative z-10">
-          <div class="text-center mb-2">
-            <span class="text-[10px] tracking-widest font-bold text-emerald-400 uppercase">Stage II: Professional Execution</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-            <div onclick="showDetails('tansam')" class="cursor-pointer group p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/60 transition-all flex flex-col items-center pulse-glow-emerald">
-              <span class="text-sm font-bold text-slate-200 group-hover:text-white block text-center">TANSAM</span>
-              <span class="text-xs text-emerald-500 mono block mt-1">AI & ML Intern (July-June 2025)</span>
-            </div>
-            <div onclick="showDetails('leadership')" class="cursor-pointer group p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500/60 transition-all flex flex-col items-center">
-              <span class="text-sm font-bold text-slate-200 group-hover:text-white block text-center">VIT Chennai Leadership</span>
-              <span class="text-xs text-emerald-500 mono block mt-1">VIBRANCE '25 & Hackathon</span>
-            </div>
-          </div>
-        </div>
+<dialog id="dlg"><button class="x mono" id="cl">esc ✕</button><span class="bd" id="db"></span><h3 id="dt"></h3><p id="dd" style="color:var(--m);font-size:13px"></p><div class="mx mono" id="dm"></div><p id="dx" style="font-size:13px;color:var(--m)"></p></dialog>
 
-        <div class="flex justify-center -my-3 relative z-10">
-          <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-        </div>
-
-        <!-- STAGE III: RESEARCH & PUBLICATIONS -->
-        <div class="relative z-10">
-          <div class="text-center mb-2">
-            <span class="text-[10px] tracking-widest font-bold text-amber-400 uppercase">Stage III: Research & Publications</span>
-          </div>
-          <div class="grid grid-cols-1 gap-4 max-w-xl mx-auto">
-             <div onclick="showDetails('research')" class="cursor-pointer group p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/60 transition-all pulse-glow-amber text-center">
-              <span class="text-sm font-bold text-slate-200 group-hover:text-white block">Intelligent Traffic Monitoring (IEEE)</span>
-              <span class="text-xs text-slate-500 mono block mt-1">Best Paper Award (ICDSBS 2026) May 2026</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex justify-center -my-3 relative z-10">
-          <svg class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-        </div>
-
-        <!-- STAGE IV: DEPLOYED ARCHITECTURES (PROJECTS) -->
-        <div class="relative z-10 border-t border-slate-800 pt-6 mt-2">
-          <div class="text-center mb-4">
-            <span class="text-[10px] tracking-widest font-bold text-slate-300 uppercase bg-slate-900 px-3 py-1 rounded-full border border-slate-700">Stage IV: Project Implementations</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            
-            <div onclick="showDetails('p2p')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">Peer-to-Peer Video Sharing System</h4>
-              <p class="text-[10px] text-slate-500 mt-1">Java, DHT, AES, RSA</p>
-            </div>
-            
-            <div onclick="showDetails('vibehive')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">VibeHive: Social Blogging</h4>
-              <p class="text-[10px] text-slate-500 mt-1">Firebase, JS, CSS3</p>
-            </div>
-            
-            <div onclick="showDetails('chlorine')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">Chlorine PPM Detection</h4>
-              <p class="text-[10px] text-slate-500 mt-1">YOLO, TensorFlow Lite, Android</p>
-            </div>
-
-            <div onclick="showDetails('cyclone')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">Automated Cyclone Monitoring</h4>
-              <p class="text-[10px] text-slate-500 mt-1">Deep Learning, CNN, OpenCV</p>
-            </div>
-
-            <div onclick="showDetails('keystroke')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">Keystroke & Facial Auth</h4>
-              <p class="text-[10px] text-slate-500 mt-1">PHP, Deep Learning</p>
-            </div>
-
-            <div onclick="showDetails('drms')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all">
-              <h4 class="text-xs font-semibold text-white">Disaster Relief (DRMS)</h4>
-              <p class="text-[10px] text-slate-500 mt-1">Full-Stack MERN Developer</p>
-            </div>
-
-            <div onclick="showDetails('biogas')" class="cursor-pointer group p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-400 transition-all md:col-start-2">
-              <h4 class="text-xs font-semibold text-white">Sustainability Initiative</h4>
-              <p class="text-[10px] text-slate-500 mt-1">Data Analysis, Biogas Proposal</p>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- RIGHT PANEL: Deep-Dive Technical Detail Sidebar (4 Columns) -->
-    <div class="lg:col-span-4 flex flex-col gap-6">
-      
-      <!-- Complete Tech Stack Meter -->
-      <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-5 flex flex-col gap-3">
-        <h3 class="text-xs font-bold text-white tracking-wide uppercase">Tech Stack Diagnostics</h3>
-        
-        <div class="flex flex-col gap-3 max-h-60 overflow-y-auto custom-scroll pr-2">
-          
-          <div>
-            <span class="text-[10px] text-slate-500 font-bold uppercase mb-1 block">Languages & Web</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Python</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">C/C++</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Java</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">HTML/CSS</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Javascript</span>
-            </div>
-          </div>
-
-          <div>
-            <span class="text-[10px] text-slate-500 font-bold uppercase mb-1 block">Core AI / Domains</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 bg-indigo-900/30 text-indigo-400 border border-indigo-500/30 text-[10px] rounded mono">Artificial Intelligence</span>
-              <span class="px-2 py-0.5 bg-indigo-900/30 text-indigo-400 border border-indigo-500/30 text-[10px] rounded mono">Machine Learning</span>
-              <span class="px-2 py-0.5 bg-indigo-900/30 text-indigo-400 border border-indigo-500/30 text-[10px] rounded mono">Data structures and Algorithms</span>
-              <span class="px-2 py-0.5 bg-indigo-900/30 text-indigo-400 border border-indigo-500/30 text-[10px] rounded mono">Problem Solving</span>
-            </div>
-          </div>
-
-          <div>
-            <span class="text-[10px] text-slate-500 font-bold uppercase mb-1 block">Frameworks & Tools</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">ReactJS</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">MERN</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Firebase DB</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">MongoDB</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">MongooseDb</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">R studio and MATLAB</span>
-            </div>
-          </div>
-
-          <div>
-            <span class="text-[10px] text-slate-500 font-bold uppercase mb-1 block">Infrastructure & Soft Skills</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Cloud computing</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Peer to peer networking</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Scrum Framework</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Event management</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Conflict Management</span>
-              <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded mono border border-slate-700">Team Coordination and communication</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Detail Deep Dive Description Panel -->
-      <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 flex-grow flex flex-col gap-4">
-        <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
-          <span class="p-1 bg-indigo-500/10 text-indigo-400 rounded-lg">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </span>
-          <h3 class="text-sm font-bold text-white tracking-wide uppercase">Node Inspector</h3>
-        </div>
-
-        <!-- Dynamic Content Body -->
-        <div class="flex-grow overflow-y-auto custom-scroll pr-2 flex flex-col gap-4" id="details-body">
-          <div class="text-slate-400 text-xs leading-relaxed">
-            <p class="mb-3">Welcome to the interactive system architecture dashboard.</p>
-            <p>Click on any node in the pipeline diagram to inspect my complete academic, professional, and project data matrices.</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </main>
-
-  <script>
-    // Complete data mapping containing all extracted resume details with specific citations.
-    const componentData = {
-      'about': {
-        title: "About Me",
-        badge: "Initialization",
-        desc: "Seeking a technical opportunity to apply and enhance my skills in software development, data structures & algorithms, web development, and data analysis.",
-        metrics: "Proficient in peer-to-peer networking, machine learning, deep learning, and software development.",
-        details: "Experienced in event management, team coordination, and organizing large-scale technical and social initiatives. Passionate about leveraging technology for real-world problem-solving."
-      },
-      'vit': {
-        title: "Vellore Institute of Technology",
-        badge: "Higher Education",
-        desc: "Bachelor of Technology (B.Tech) (2023-2027)",
-        metrics: "Current CGPA: 8.93",
-        details: "Core focus on Computer Science, AI, and practical implementations."
-      },
-      'schools': {
-        title: "Foundation Education",
-        badge: "Secondary & Primary",
-        desc: "Shrishti Group of Schools: Higher Secondary Education (11th & 12th) (2021-2023). Percentage: 93% (Top 1% of the school).",
-        metrics: "Balsam Academy: Primary & Secondary Education (1st - 10th) (2011-2021). Percentage: 98.2% (District Topper).",
-        details: "District Topper in Primary & Secondary Education. Top 1% of the school in Higher Secondary Education."
-      },
-      'tansam': {
-        title: "TANSAM AI & ML Intern",
-        badge: "Professional Experience",
-        desc: "Tamilnadu smart and advanced manufacturing centre (July-June 2025). Worked for various government projects and developed an application which was later implemented and launched by the company for Govt of Tamil Nadu. Worked under Scrum framework.",
-        metrics: "Implemented ML algorithms that boosted sales forecasting accuracy by 25%.",
-        details: "Implemented Deep Learning Models for Detection of Chlorine in drinking water. Worked for Highway project for the detection of vehicles using YOLO and advanced DL techniques."
-      },
-      'leadership': {
-        title: "Event & Hackathon Coordination",
-        badge: "Leadership Experience",
-        desc: "Organizing Committee Member - VIBRANCE '25. Led stage coordination for VIT Chennai's flagship cultural fest. Overall Coordinator for the entire event.",
-        metrics: "Hackathon Student Coordinator - VIT CHENNAI. Worked as a student coordinator for 12 hour- Hackathon.",
-        details: "Coordinated the event with over 20 colleges participating."
-      },
-      'research': {
-        title: "Intelligent Traffic Monitoring",
-        badge: "Publications & Awards",
-        desc: "Publication: 'Intelligent Traffic Monitoring and Management for Real-Time Vehicle Tracking in Smart Cities,' presented at SRM IST in collaboration with IEEE Computer Society. Research Recognition: Best Paper Award (ICDSBS 2026) May 2026.",
-        metrics: "Performance Metrics: Validated system efficiency with a 0.98 recall and 0.75 mAP50, demonstrating significant improvements in urban smart mobility infrastructure.",
-        details: "Technical Implementation: Developed a hybrid system combining Computer Vision (YOLOV8) with embedded hardware (OV7670 camera, HC-SR04 sensors) for dynamic traffic optimization. Implementation of Multiple devices orchestration management."
-      },
-      'p2p': {
-        title: "Peer-to-Peer Video Sharing System",
-        badge: "Backend Project",
-        desc: "Java, DHT, AES, RSA. Engineered a decentralized P2P platform using a custom Distributed Hash Table (DHT) for peer discovery, eliminating the need for centralized trackers.",
-        metrics: "Secured data integrity by implementing AES encryption and RSA-based key exchange for end-to-end confidentiality.",
-        details: "Optimized network reliability via a scalable connection pooling system and rarest-first chunk requesting, significantly reducing latency."
-      },
-      'vibehive': {
-        title: "VibeHive: Social Blogging Platform",
-        badge: "Full-Stack Project",
-        desc: "Firebase, JavaScript, CSS3. Developed a modern, full-stack blogging application featuring secure Firebase authentication and dynamic post management.",
-        metrics: "Designed a responsive, 'black-aesthetic' minimalist UI with custom CSS, ensuring a seamless experience across mobile and desktop.",
-        details: "Integrated multi-platform social sharing APIs (Twitter, LinkedIn, Facebook) to boost content visibility and user engagement."
-      },
-      'chlorine': {
-        title: "Chlorine PPM Detection System",
-        badge: "Computer Vision",
-        desc: "YOLO, TensorFlow Lite, Android. Built a computer vision system using YOLOv8 and TensorFlow to detect chlorine concentrations in water samples with 95% accuracy.",
-        metrics: "Curated and labeled a custom dataset of water test tubes, optimizing model flow for mobile deployment.",
-        details: "Deployed the final model as an offline Android application using TFLite for real-time, on-site water quality predictions."
-      },
-      'cyclone': {
-        title: "Automated Cyclone Monitoring",
-        badge: "Deep Learning",
-        desc: "Engineered an end-to-end computer vision pipeline utilizing CNNs to automate the identification of tropical cyclone eyes, reducing the subjectivity inherent in manual meteorological analysis.",
-        metrics: "Utilized Python, TensorFlow/PyTorch, and OpenCV to process multi-spectral satellite imagery, focusing on real-time tracking and predictive analytics.",
-        details: "Optimized detection performance by combining classical image processing for region-of-interest (ROI) filtering with lightweight CNN classifiers. Documented architectural trade-offs between patch-based classification and state-of-the-art frameworks (e.g., TC-RCNN)."
-      },
-      'keystroke': {
-        title: "Keystroke & Facial Auth",
-        badge: "Security / Biometrics",
-        desc: "Developed a multi-factor authentication system using PHP and Deep Learning for secure user verification.",
-        metrics: "Implemented keystroke dynamics analysis using Hold Time, DD, and UD latency measurements to authenticate users based on typing behavior.",
-        details: "Integrated Deep Learning-based facial recognition as an additional security layer. Built a hybrid authentication framework combining credentials, behavioral biometrics, and facial recognition."
-      },
-      'drms': {
-        title: "Disaster Relief Management System",
-        badge: "Full-Stack MERN",
-        desc: "Developed a full-stack MERN (MongoDB, Express, React, Node.js) application to centralize disaster response data for NGOs.",
-        metrics: "Architected a RESTful backend using MVC principles, ensuring clean separation between Models, Routes, and Middleware. Managed complex data relationships with Mongoose.",
-        details: "Built a responsive React 17 dashboard with Tailwind CSS, utilizing Context API for state management and Protected Routes. Implemented CORS handling and JSON body-parsing to optimize communication."
-      },
-      'biogas': {
-        title: "Sustainability Initiative",
-        badge: "Data Analysis",
-        desc: "Biogas Plant Proposal. Conducted a data-driven survey of university food waste patterns, analyzing vendor output to identify inefficiencies.",
-        metrics: "Identified campus waste inefficiencies through rigorous survey data.",
-        details: "Authored a formal proposal for a natural biogas plant to convert waste into renewable energy, which was accepted by university administration."
-      }
-    };
-
-    function showDetails(componentKey) {
-      const info = componentData[componentKey];
-      if (!info) return;
-
-      const bodyEl = document.getElementById('details-body');
-
-      bodyEl.innerHTML = `
-        <div class="flex flex-col gap-3">
-          <div class="flex justify-between items-start gap-2">
-            <h2 class="text-base font-bold text-white tracking-wide">${info.title}</h2>
-            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wide shrink-0">${info.badge}</span>
-          </div>
-          
-          <p class="text-xs text-slate-400 leading-relaxed">${info.desc}</p>
-          
-          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col gap-1 mt-2">
-            <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Metrics / Core Execution</span>
-            <span class="text-xs font-semibold text-emerald-400 mono py-1">${info.metrics}</span>
-          </div>
-
-          <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/50 mt-1">
-            <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Implementation Details</span>
-            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${info.details}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // Auto-load the About section on initialization
-    window.onload = function() {
-      showDetails('about');
-    }
-  </script>
+<script>
+const P=[
+{k:'insight',c:'ai',t:'InsightAI: Hybrid LLM Forecasting Engine',b:'Flagship · AI/ML',g:'XGBoost · Gemini 1.5 · ChromaDB · FastAPI',d:'A two-stage supply-chain forecaster: an XGBoost model plus a multi-agent LLM layer that adjusts predictions using unstructured disruption and crisis text.',m:'5.67% baseline MAPE · time-series RAG · SHAP explainability',x:'ChromaDB retrieves historical analogues by volatility pattern and surfaces SHAP attributions to ground LLM reasoning. A FastAPI backend and Streamlit front end run what-if simulations, with guardrails that clip LLM adjustments to a bounded range and translate forecast changes into estimated financial impact.'},
+{k:'traffic',c:'ai sys',t:'Smart Traffic Analytics Engine',b:'Research · Systems',g:'Python · C++ · ST-GAT',d:'A 3-stage spatio-temporal pipeline chaining temporal-difference feature extraction, SADP processing and ST-GAT networks to model dynamic urban traffic data.',m:'4.8 ms component execution latency · IEEE Best Paper Award',x:'Structural algorithms in Python and C++ cut computational overhead across the stages. Published at IEEE ICDSBS 2026.'},
+{k:'chlorine',c:'ai sys',t:'Chlorine PPM Detection System',b:'Computer Vision · Edge',g:'YOLOv8 · TensorFlow Lite · Android · CNNs',d:'An end-to-end deep learning pipeline for real-time chlorine detection in water samples under strict edge-hardware constraints, deployed as an offline Android app.',m:'95% accuracy · 89 ms inference latency',x:'Custom labelled dataset of water test tubes. Profiled hardware and software bottlenecks and reworked CNN execution pathways to cut latency while preserving accuracy; model served on-device with TFLite for on-site predictions.'},
+{k:'oct',c:'ai',t:'Retinal OCT Classification Pipeline',b:'Deep Learning',g:'PyTorch · scikit-learn · PCA · Genetic Algorithms',d:'An automated ingestion pipeline (recursive directory traversal) processing 24,000+ retinal OCT records, feeding a comparative screening framework.',m:'8 CNN architectures benchmarked · PCA + evolutionary weight optimization',x:'The latent space is compressed with PCA, and Genetic Algorithms are applied for weight optimization of the benchmarked models.'},
+{k:'p2p',c:'sys',t:'Peer-to-Peer Video Sharing System',b:'Backend · Networking',g:'Java · DHT · AES · RSA',d:'A decentralized P2P platform using a custom Distributed Hash Table for peer discovery, eliminating centralized trackers.',m:'AES encryption + RSA key exchange for end-to-end confidentiality',x:'Scalable connection pooling and rarest-first chunk requesting reduce latency and improve network reliability.'},
+{k:'drms',c:'web',t:'Disaster Relief Management System',b:'Full-Stack MERN',g:'MongoDB · Express · React · Node',d:'A full-stack app that centralizes disaster response data for NGOs.',m:'RESTful MVC backend · Mongoose data relationships',x:'React 17 dashboard with Tailwind CSS, Context API state management and protected routes; CORS handling and JSON body parsing for client-server communication.'},
+{k:'vibe',c:'web',t:'VibeHive: Social Blogging Platform',b:'Full-Stack',g:'Firebase · JavaScript · CSS3',d:'A modern blogging app with secure Firebase authentication and dynamic post management.',m:'Responsive black-aesthetic minimalist UI',x:'Integrated social sharing APIs (Twitter, LinkedIn, Facebook) to boost content visibility and engagement.'},
+{k:'cyclone',c:'ai',t:'Automated Cyclone Monitoring',b:'Deep Learning',g:'Python · TensorFlow/PyTorch · OpenCV · CNN',d:'An end-to-end vision pipeline that identifies tropical cyclone eyes, reducing subjectivity in manual meteorological analysis.',m:'Multi-spectral satellite imagery · real-time tracking',x:'Classical image processing for ROI filtering combined with lightweight CNN classifiers; documented trade-offs between patch-based classification and frameworks like TC-RCNN.'},
+{k:'key',c:'ai web',t:'Keystroke &amp; Facial Authentication',b:'Security · Biometrics',g:'PHP · Deep Learning',d:'A multi-factor authentication system using behavioral biometrics and facial recognition.',m:'Hold time, DD and UD latency keystroke analysis',x:'A hybrid framework combining credentials, keystroke dynamics and deep-learning facial recognition as an extra security layer.'},
+{k:'bio',c:'sys',t:'Sustainability Initiative: Biogas Proposal',b:'Data Analysis',g:'Survey · Data analysis',d:'A data-driven survey of university food-waste patterns that analysed vendor output to find inefficiencies.',m:'Proposal accepted by university administration',x:'Authored a formal proposal for a biogas plant converting campus waste into renewable energy.'}];
+const grid=document.getElementById('grid');
+function draw(f){grid.innerHTML=P.filter(p=>f==='all'||p.c.split(' ').includes(f)).map(p=>`<button class="card" data-k="${p.k}"><span class="tag mono">${p.b}</span><h3>${p.t}</h3><p>${p.g}</p></button>`).join('')}
+draw('all');
+document.getElementById('chips').onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));draw(f)};
+const dlg=document.getElementById('dlg');
+grid.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const p=P.find(q=>q.k===c.dataset.k);
+db.innerHTML=p.b;dt.innerHTML=p.t;dd.textContent=p.d;dm.textContent='> '+p.m;dx.textContent=p.x;dlg.showModal()};
+cl.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+// typing terminal
+const L=['$ whoami','sai_sathya_krishna_a_r  // B.Tech CSE, VIT Chennai','$ cat focus.txt','edge AI · spatio-temporal graph models · LLM + RAG systems · backend APIs','$ ./status --publication','IEEE ICDSBS 2026 :: BEST PAPER AWARD :: [OK]'];
+const ty=document.getElementById('ty'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(rm){ty.textContent=L.join('\n')}else{let i=0,j=0,o='';(function s(){if(i>=L.length){ty.innerHTML=o+'<span class="cur"></span>';return}
+const l=L[i];o+=l[j]||'';j++;ty.innerHTML=o+'<span class="cur"></span>';if(j>l.length){o+='\n';i++;j=0;setTimeout(s,i%2?350:120)}else setTimeout(s,l[0]==='$'?55:14)})()}
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const n=e.target.querySelector('[data-n]');
+if(n){const T=+n.dataset.n,D=+(n.dataset.d||0),u=n.dataset.u||'';let t0;const f=t=>{t0=t0||t;const r=Math.min((t-t0)/1200,1);n.textContent=(T*r).toFixed(D).replace(/\B(?=(\d{3})+(?!\d))/g,',')+u;if(r<1)requestAnimationFrame(f)};rm?n.textContent=T.toLocaleString()+u:requestAnimationFrame(f)}io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// neural-network background
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,N=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;N=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+rs();addEventListener('resize',rs);
+function an(){cx.clearRect(0,0,W,H);const col=getComputedStyle(document.documentElement).getPropertyValue('--a').trim()||'#22d3ee';cx.strokeStyle=col;cx.fillStyle=col;
+for(const a of N){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;cx.globalAlpha=.8;cx.fillRect(a.x,a.y,2,2);
+for(const b of N){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.globalAlpha=(1-d/120)*.35;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+if(!rm)requestAnimationFrame(an)}
+an();
+</script>
 </body>
 </html>
